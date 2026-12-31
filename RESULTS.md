@@ -1,18 +1,18 @@
 # How the numbers were measured
 
-**Task test.** 892 fixed tasks: GSM8K 60, MATH-500 levels 3 to 5 140, MGSM Russian 100, HumanEval 164, MMLU-Pro 308 (22 per subject), IFEval 120. Same prompts and same limit of 3000 thinking tokens for every model. The thinking part is not graded. The test tasks were not used to make the model: calibration questions come from public training sets of similar kinds (for example the training part of MATH), and every question sharing eight words in a row with a test task was removed.
+**Task test.** 892 fixed tasks: GSM8K 60, MATH-500 levels 3 to 5 140, MGSM Russian 100, HumanEval 164, MMLU-Pro 308 (22 per subject), IFEval 120. Same prompts for every model. This project: sampled answers, thinking stopped at 3000 tokens. INT4: greedy, thinking not stopped, so that comparison is not exact. The thinking part is not graded. The test tasks were not used to make the model: calibration questions come from public training sets of similar kinds (for example the training part of MATH), and every question sharing eight words in a row with a test task was removed.
 
-| Kind | v10 | Official INT4 | Tasks |
+| Kind | v12.2 | Official INT4 | Tasks |
 |---|---:|---:|---:|
-| GSM8K | 58 | 58 | 60 |
-| MGSM Russian | 91 | 94 | 100 |
-| IFEval | 105 | 114 | 120 |
-| HumanEval | 144 | 162 | 164 |
-| MATH-500 | 122 | 140 | 140 |
-| MMLU-Pro | 198 | 265 | 308 |
-| **Total** | **718** | **833** | **892** |
+| GSM8K | 56 | 58 | 60 |
+| MGSM Russian | 92 | 94 | 100 |
+| IFEval | 108 | 114 | 120 |
+| HumanEval | 151 | 162 | 164 |
+| MATH-500 | 124 | 140 | 140 |
+| MMLU-Pro | 204 | 265 | 308 |
+| **Total** | **735** | **833** | **892** |
 
-Answers are sampled, so one run has a random error. The difference between v10 and v7 (+18 tasks) is not statistically certain (p = 0.17). The task test ran with an uncompressed context cache; the package itself uses a compressed one.
+Answers are sampled, so one run has a random error. v10 solved 718 and v7 700; v12.2 against v10 is not statistically certain (p = 0.15), against v7 it is (p = 0.006). v12.2 ran with the compressed context cache of the package, v10 and v7 with an uncompressed one.
 
 **Long texts.** Finding facts in ten texts of about 110k tokens; on the seven texts tested with the package of v7: 89 of 280 (32 %), official INT4 205 of 280 (73 %).
 
@@ -21,6 +21,21 @@ Answers are sampled, so one run has a random error. The difference between v10 a
 **Speed.** Tesla T4, Vulkan, server with a 200k window, short text, no pictures: 13.3 to 13.6 tokens per second.
 
 ## GeForce GTX 1080, Windows 11
+
+Version 12.2, 30 December 2026, driver 582.78, context window 200,000, one run. The desktop used 937 MiB of video memory before the start.
+
+| Question | Read, tokens | Reading, tokens/s | Written, tokens | Writing, tokens/s | Answer |
+|---|---:|---:|---:|---:|---|
+| Math (first question, the card prepares its programs) | 178 | 9.7 | 244 | 10.64 | correct |
+| Code | 25 | 76.8 | 518 | 31.58 | correct |
+| Russian | 15 | 58.7 | 191 | 28.28 | correct |
+| Editing a file | 116 | 144.3 | 462 | 46.43 | correct |
+| Picture | 1013 | 66.9 | 326 | 28.60 | correct |
+| Long text | 7531 | 164.0 | 1527 | 27.17 | correct |
+
+Start: 22 s. Peak video memory of the program as counted by Windows: 6134 MiB dedicated, 127 MiB shared.
+
+### Before: version 11b
 
 Version 11b, 29 December 2026, driver 582.78, context window 200,000, one run. The desktop used 1083 MiB of video memory before the start.
 

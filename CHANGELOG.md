@@ -1,5 +1,10 @@
 # Changelog
 
+## v12.2, 30 December 2026
+- New runtime for the weights of v11b. On a GeForce GTX 1080 with a 200k window: writing 27 to 32 tokens per second (was 15 to 17), reading 164 on a long text (was 51).
+- 6134 MiB at the peak under Windows (was 6168), below the goal of 6144.
+- 735 of 892 tasks (v10: 718), measured on the GTX 1080. The difference is not statistically certain (p = 0.15).
+
 ## v11b, 29 December 2026
 - v11 tuned further: output distance to the original about 2 % lower, same file size. The tasks are not measured for it.
 - First run on a GeForce GTX 1080 under Windows 11: 15 to 17 tokens per second, 6168 MiB at the peak.
