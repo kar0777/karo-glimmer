@@ -1,5 +1,8 @@
 # Changelog
 
+## Release, 31 December 2026
+- The weights and the Windows programs of v12.2 can be downloaded from [Hugging Face](https://huggingface.co/Karo-Gore/Muse-Glimmer-1.5-30B-6GB-GGUF).
+
 ## v12.2, 30 December 2026
 - New runtime for the weights of v11b. On a GeForce GTX 1080 with a 200k window: writing 27 to 32 tokens per second (was 15 to 17), reading 164 on a long text (was 51).
 - 6134 MiB at the peak under Windows (was 6168), below the goal of 6144.

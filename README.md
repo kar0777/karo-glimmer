@@ -9,7 +9,20 @@ Weights, vision, the token table and a 200,000-token context all stay in video m
 |:---:|:---:|:---:|:---:|
 | model file, INT4 is 15.7 GB | video memory with 200k context and vision | writing speed on a GTX 1080, Windows 11 | tasks solved, INT4 solves 833 |
 
-> **Not released yet.** Results come first. A package to download, weights and program, is being prepared.
+## Download and run
+
+Windows 10 or 11, a video card with 8 GB and about 6.1 GB of it free, 6 GB of disk space. **Checked on a GeForce GTX 1080 only**; Radeon and Intel cards are not checked yet.
+
+1. Download the folder [`windows`](https://huggingface.co/Karo-Gore/Muse-Glimmer-1.5-30B-6GB-GGUF/tree/main/windows) (5.7 GB) and keep its files together:
+   `hf download Karo-Gore/Muse-Glimmer-1.5-30B-6GB-GGUF --include "windows/*" --local-dir karo-glimmer`
+2. Run `tune.bat` once. It finds the fastest settings for your card in a few minutes.
+3. Run `start-32k.bat` (or `start-200k.bat`) and open http://127.0.0.1:8080.
+
+`test.bat` checks speed, memory, a picture and a long text on your card and writes `result.txt`. Reports from other cards are welcome.
+
+- The model works only with the programs in this folder. **Ordinary llama.cpp, Ollama and LM Studio cannot open it**, because the weights are in a format of their own.
+- The programs are a modified llama.cpp, given as ready files without their source. They are not signed, so Windows may warn at the first start; the checksums are in `SHA256.txt`.
+- The server listens only on your own computer and sends nothing anywhere.
 
 ## On a real 8 GB card
 
@@ -50,7 +63,8 @@ Method and full table: [RESULTS.md](RESULTS.md)
 - [x] GeForce GTX 1080 under Windows
 - [x] Under 6144 MiB on Windows too
 - [ ] Radeon under Windows with the current version
-- [ ] Weights and program ready to download
+- [x] Weights and program ready to download (Windows)
+- [ ] Linux
 - [ ] Closer to INT4 at the same size
 - [x] Faster decoding
 - [ ] KaroX running fully on this model
