@@ -1,13 +1,13 @@
 # Karo Glimmer 30B
 
-<img src="assets/hero.webp" alt="Memory map of a 6 GB budget, one square per MiB: weights 4872, correction 92, vision 373, context and buffers 797, free 10" width="100%">
+<img src="assets/hero.webp" alt="Memory map of a 6 GB budget, one square per MiB: weights 4872, correction 92, vision 373, context and buffers 798, free 9" width="100%">
 
 **Muse Glimmer 1.5 30B with vision, squeezed into 6 GB and built for 8 GB cards.**
 Weights, vision, the token table and a 200,000-token context all stay in video memory. No layers are offloaded to RAM or disk, and no language or token was cut out.
 
-| 5.1 GB | 6134 MiB | about 30 tokens/s | 735 / 892 |
+| 5.1 GB | 6135 MiB | about 30 tokens/s | 601 / 706 |
 |:---:|:---:|:---:|:---:|
-| model file, INT4 is 15.7 GB | video memory with 200k context and vision | writing speed on a GTX 1080, Windows 11 | tasks solved, INT4 solves 833 |
+| model file, INT4 is 15.7 GB | video memory with 200k context and vision | writing speed on a GTX 1080, Windows 11 | tasks solved, INT4 solves 656 |
 
 ## Download and run
 
@@ -26,21 +26,21 @@ Windows 10 or 11, a video card with 8 GB and about 6.1 GB of it free, 6 GB of di
 
 ## On a real 8 GB card
 
-<img src="assets/gtx1080.png" alt="GTX 1080, Windows 11: writing speed 27.2 to 31.6 tokens per second, check questions correct, peak video memory of the model 6134 MiB" width="100%">
+<img src="assets/gtx1080.png" alt="GTX 1080, Windows 11: writing speed 30.1 to 33.4 tokens per second, 51.8 when editing a file, check questions correct, peak video memory of the model 6135 MiB" width="100%">
 
-A GeForce GTX 1080 from 2016, Windows 11, 200,000-token window, pictures on. Six simple check questions, all answered correctly. This shows that the package works, the 892 tasks below show how good it is.
+A GeForce GTX 1080 from 2016, Windows 11, 200,000-token window, pictures on. Six simple check questions, all answered correctly. This shows that the package works, the 706 tasks below show how good it is.
 
-- **Memory:** 6134 MiB at the peak, under the 6 GB goal (6144). Windows also counted 127 MiB of shared system memory for the program.
-- **Writing:** 27 to 32 tokens per second. Files that are edited go faster (46), because repeated passages are guessed ahead.
-- **Reading:** 164 tokens per second on a 7,500-token text, 217 in a short test without the correction. Filling the whole 200k window still takes 20 minutes or more.
+- **Memory:** 6135 MiB at the peak, under the 6 GB goal (6144). Windows also counted 129 MiB of shared system memory for the program.
+- **Writing:** 30 to 33 tokens per second. Files that are edited go faster (52), because repeated passages are guessed ahead.
+- **Reading:** 138 tokens per second on a 7,500-token text with a warm card in this run, 174 in an earlier run of the same model. Filling the whole 200k window still takes 20 minutes or more.
 
 ## What you give up
 
-<img src="assets/tasks.png" alt="Tasks solved by kind, version 12.2 against the official INT4" width="100%">
+<img src="assets/tasks.png" alt="Tasks solved by kind, version 13 against the official INT4" width="100%">
 
 The file is a third of the size of INT4, and it shows in some places:
 
-- **Knowledge** is the biggest gap: 204 of 308 questions against 265 for INT4.
+- **Knowledge** is the biggest gap: 208 of 281 questions against 244 for INT4.
 - **Facts deep inside very long texts:** 32 % found against 73 % for INT4 (version 7, 280 questions). The 200k window runs, but do not rely on it for exact lookups.
 
 Got 16 GB of video memory or more? Use the official INT4, it is better.
@@ -51,6 +51,7 @@ Method and full table: [RESULTS.md](RESULTS.md)
 
 | | Tasks | |
 |---|---:|---|
+| **v13**, 31 Dec 2026 | 601 of 706 | New weights for a part of the model: 23 more of the same 706 tasks than v12.2 (578), outputs 7 % closer to the original, answers 15 % shorter. Same size and speed |
 | **v12.2**, 30 Dec 2026 | 735 of 892 | Same weights as v11b, new runtime: writing 17 → 30, reading 51 → 164 tokens per second on a GTX 1080, under 6 GB on Windows |
 | **v11b**, 29 Dec 2026 | not measured | v11 tuned further: outputs 2 % closer to the original, same size. First run on a GTX 1080 |
 | **v11**, 29 Dec 2026 | partial test: 321 of 398 | Outputs 5 % closer to the original, same size. In tasks about equal to v10 (316 to 324 of the same 398) |

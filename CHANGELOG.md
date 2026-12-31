@@ -1,5 +1,12 @@
 # Changelog
 
+## v13, 31 December 2026
+- New weights for a part of the model, same file size. On the same 706 tasks: 601 solved, v12.2 578, official INT4 656. Against v12.2 it won 59 tasks and lost 36 (p = 0.02).
+- Outputs about 7 % closer to the original model (KL divergence 0.299 against 0.321, 24 text windows).
+- Answers are about 15 % shorter, and fewer of them run into the thinking limit (33 of 706, v12.2: 59).
+- By kind against v12.2: professional knowledge +19, following instructions +2, grade-school math +2, competition math +1, math in Russian +1, code -2.
+- The model needs the new programs. The programs of v12.2 cannot read it.
+
 ## Release, 31 December 2026
 - The weights and the Windows programs of v12.2 can be downloaded from [Hugging Face](https://huggingface.co/Karo-Gore/Muse-Glimmer-1.5-30B-6GB-GGUF).
 
