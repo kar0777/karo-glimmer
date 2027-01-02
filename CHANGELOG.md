@@ -1,5 +1,19 @@
 # Changelog
 
+## v15, 2 January 2027
+- New vision file: 291 MiB (v13: 373, INT4: 1041), made in a new way. Of 296 questions about tables, charts, text in pictures and counting it answers 186; the same text model with the vision file of INT4 answers 185. The difference to INT4 is chance. In the probabilities of the answers INT4 is still closer to the original.
+- Everything listed under v14, which was not published: outputs about 21 % closer to the original than v13, 610 of 705 tasks.
+- 6121 MiB at the peak on a GTX 1080 (v13: 6135).
+- The model needs the new programs. The programs of v13 cannot read it.
+
+## v14, 1 January 2027 (not published)
+- Outputs about 21 % closer to the original model than v13 (KL divergence 0.235 against 0.299, v12.2: 0.321; 24 text windows).
+- 610 of 705 tasks; on the same ones v13 solved 600, v12.2 577, official INT4 655. Against v13 it won 39 and lost 29 (p = 0.28, can be chance), against v12.2 it won 61 and lost 28 (p = 0.001). The tasks were run on the last build before the release, see RESULTS.md.
+- Fewer answers run into the thinking limit: 27 of 705 (v13: 33, v12.2: 59).
+- The correction file, the vision file and the context are smaller (24, 301 and 589 MiB instead of 92, 373 and 658), the place went to the weights.
+- 6128 MiB at the peak on a GTX 1080 (v13: 6135). Writing as fast as before, very long chats read about 7 % slower.
+- The model needs the new programs. The programs of v13 cannot read it.
+
 ## v13, 31 December 2026
 - New weights for a part of the model, same file size. On the same 706 tasks: 601 solved, v12.2 578, official INT4 656. Against v12.2 it won 59 tasks and lost 36 (p = 0.02).
 - Outputs about 7 % closer to the original model (KL divergence 0.299 against 0.321, 24 text windows).
